@@ -1,1 +1,6 @@
 .DS_Store
+.claude/settings.local.json
+.collabdraft/
+session-artifacts/
+working-spec.md
+*-plan.md
