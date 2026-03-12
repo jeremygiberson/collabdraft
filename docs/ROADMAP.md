@@ -186,13 +186,9 @@ These items are identified and explicitly excluded from all phases:
 - **Integration with external project management tools** — No Linear, Jira, Notion, etc. in scope
 - **Mobile or non-desktop support** — localhost-only; desktop browser required
 
----
+## Implementation Order
 
-## Implementation Guidance for Claude Code
-
-When implementing this project, work through phases in order. Each phase has a natural end-to-end testable state — don't begin Phase 2 until Phase 1's acceptance criteria are met.
-
-Within each phase, the recommended implementation order is:
+Within each phase, the recommended order is:
 
 **Phase 1:** Agent definition → Session lifecycle → Skill (minimal) → Test the full turn loop
 
