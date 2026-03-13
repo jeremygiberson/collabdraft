@@ -1,0 +1,18 @@
+{
+  "name": "collabdraft",
+  "owner": {
+    "name": "Jeremy Giberson"
+  },
+  "metadata": {
+    "description": "Turns planning sessions into bidirectional design conversations with a live working spec"
+  },
+  "plugins": [
+    {
+      "name": "collabdraft",
+      "source": ".",
+      "description": "Live working-spec agent and /brainstorm skill for collaborative planning sessions. Continuously externalizes Claude's mental model as a structured spec document maintained by a dedicated teammate.",
+      "keywords": ["planning", "brainstorming", "design", "spec", "collaboration"],
+      "category": "productivity"
+    }
+  ]
+}

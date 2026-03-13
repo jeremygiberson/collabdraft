@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Start a CollabDraft session.
-# Usage: bash packages/session/start.sh "topic name"
+# Start a CollabDraft session in the user's working directory.
+# Usage: bash session-start.sh "topic name"
 #
 # Creates .collabdraft/ directory and writes session.json.
 # Exits non-zero if a session is already active.
 
 set -euo pipefail
 
-TOPIC="${1:?Usage: start.sh <topic>}"
+TOPIC="${1:?Usage: session-start.sh <topic>}"
 SESSION_DIR=".collabdraft"
 SESSION_FILE="${SESSION_DIR}/session.json"
 
 if [ -f "$SESSION_FILE" ]; then
-  echo "Error: A session is already active. Run packages/session/stop.sh first." >&2
+  echo "Error: A session is already active. Run session-stop.sh first." >&2
   exit 1
 fi
 

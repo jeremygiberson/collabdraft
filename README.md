@@ -30,19 +30,38 @@ Read the [architecture](docs/architecture.md) overview before writing code. The 
 | [Decision Records](docs/decisions/) | Architecture decision log |
 | [Implementation Guides](docs/guides/) | Component-specific implementation details |
 
+## Installation
+
+```bash
+# From local clone (development)
+claude plugin add ./path/to/collabdraft
+
+# From GitHub
+claude plugin add github:jeremygiberson/collabdraft
+```
+
+Once installed, use `/brainstorm "topic"` in any Claude Code session to start a planning session.
+
 ## Project Structure
 
+This repository is a **Claude Code plugin**. The plugin structure follows the standard layout:
+
 ```
-packages/
-  canvas-server/      Node.js + Express + tldraw sync server
-  canvas-harness/     Python + Click CLI harness (canvas-ctl binary)
-  draft-renderer/     Node.js file-watching markdown renderer
-  skills/
-    brainstorm.md     /brainstorm slash command skill
-    plan.md           /plan alias skill
-    agents/
-      working-draft.md  Agent Teams teammate definition
-    hooks/
-      user-prompt-submit.sh    Awareness context injection
-      post-tool-use.sh         Spec change detection
+.claude-plugin/
+  plugin.json           Plugin manifest
+agents/
+  working-draft.md      Agent Teams teammate definition
+skills/
+  brainstorm/
+    SKILL.md            /brainstorm slash command skill
+hooks/
+  hooks.json            Hook configuration (Phase 2+)
+scripts/
+  session-start.sh      Session lifecycle: start
+  session-stop.sh       Session lifecycle: stop
+  session-status.sh     Session lifecycle: status check
+packages/               (Phase 2+)
+  canvas-server/        Node.js + Express + tldraw sync server
+  canvas-harness/       Python + Click CLI harness (canvas-ctl binary)
+  draft-renderer/       Node.js file-watching markdown renderer
 ```

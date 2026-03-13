@@ -1,0 +1,7 @@
+{
+  "name": "collabdraft",
+  "version": "0.1.0",
+  "description": "Turns planning sessions into bidirectional, visually-grounded design conversations with a live working spec maintained by a dedicated teammate agent.",
+  "keywords": ["planning", "brainstorming", "design", "spec", "collaboration"],
+  "license": "MIT"
+}

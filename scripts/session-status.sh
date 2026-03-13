@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Check CollabDraft session status.
-# Usage: bash packages/session/status.sh
+# Check CollabDraft session status in the user's working directory.
+# Usage: bash session-status.sh
 #
 # Outputs session.json contents if a session exists, or reports no active session.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Stop a CollabDraft session.
-# Usage: bash packages/session/stop.sh
+# Stop a CollabDraft session in the user's working directory.
+# Usage: bash session-stop.sh
 #
 # Updates session.json status to "completed" and records the end timestamp.
 # Exits non-zero if no session is active.

@@ -1,3 +1,11 @@
+---
+name: brainstorm
+description: "Starts a CollabDraft planning session for collaborative design exploration. Creates a live working-spec.md maintained by a dedicated working-draft teammate that continuously externalizes Claude's mental model as the design evolves."
+version: "1.0.0"
+allowed-tools: Read, Write, Edit, Bash, Agent
+user-invocable: true
+---
+
 # /brainstorm
 
 Start a CollabDraft planning session for collaborative design exploration.
@@ -19,14 +27,14 @@ When this skill is invoked, perform the following steps in order:
 Run the session start script with the topic:
 
 ```bash
-bash packages/session/start.sh "<topic>"
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/session-start.sh" "<topic>"
 ```
 
-This creates `.collabdraft/session.json` and the `session-artifacts/` directory.
+This creates `.collabdraft/session.json` and the `session-artifacts/` directory in the user's project.
 
 ### 2. Create the working spec
 
-Create `working-spec.md` with the structured template:
+Create `working-spec.md` in the user's working directory with the structured template:
 
 ```markdown
 # <topic>
@@ -107,7 +115,7 @@ When the user says `/done` or indicates they want to end the session:
 2. Wait for the teammate to confirm the plan is written
 3. Run the session stop script:
    ```bash
-   bash packages/session/stop.sh
+   bash "${CLAUDE_PLUGIN_ROOT}/scripts/session-stop.sh"
    ```
 4. Tell the developer where to find their plan: `./<topic-slug>-plan.md`
 
@@ -127,7 +135,7 @@ When Agent Teams is not available (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is not
 **Session end in fallback mode:**
 - On `/done`, read the current `working-spec.md`
 - Write the final `<topic-slug>-plan.md` yourself: remove unresolved open questions (note them as deferred in the Decision Log), ensure the Decision Log is complete, and add an `## Implementation Notes` section
-- Run `bash packages/session/stop.sh`
+- Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/session-stop.sh"`
 
 ## Important Notes
 
